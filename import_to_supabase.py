@@ -17,8 +17,22 @@ HEADERS = {
     "Prefer": "return=representation"
 }
 
+def clean(obj):
+    """Replace NaN/inf with None for JSON serialization"""
+    if isinstance(obj, float):
+        import math
+        if math.isnan(obj) or math.isinf(obj):
+            return 0
+        return obj
+    if isinstance(obj, dict):
+        return {k: clean(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [clean(v) for v in obj]
+    return obj
+
 def supabase_insert(table, data):
     """Insert data into Supabase table"""
+    data = clean(data)
     url = f"{SUPABASE_URL}/rest/v1/{table}"
     resp = requests.post(url, headers=HEADERS, json=data)
     if resp.status_code not in (200, 201):

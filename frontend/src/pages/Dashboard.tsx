@@ -1,13 +1,17 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../App'
 import { demoStore } from '../lib/store'
 import { Card, CardContent } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
-import { Building2, ClipboardList, Calculator, TrendingUp, BarChart3, ArrowRight, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { Building2, ClipboardList, Calculator, TrendingUp, BarChart3, ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => { demoStore.init().then(() => setReady(true)) }, [])
 
   const company = demoStore.getSelectedCompany()
   const accounts = demoStore.getAccounts()
@@ -21,6 +25,8 @@ export default function Dashboard() {
     { icon: TrendingUp, label: 'Estado de Resultados', desc: 'Ingresos y gastos', path: '/estado-resultados', color: 'bg-purple-500' },
     { icon: BarChart3, label: 'Balance General', desc: 'Situación financiera', path: '/balance-general', color: 'bg-orange-500' },
   ]
+
+  if (!ready) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
 
   return (
     <div className="space-y-6">
@@ -56,10 +62,9 @@ export default function Dashboard() {
       </div>
 
       {/* Status */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card><CardContent className="p-6 flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-green-500" /><div><p className="text-sm font-medium">Base de Datos</p><p className="text-xs text-muted-foreground">Datos demo cargados</p></div></CardContent></Card>
-        <Card><CardContent className="p-6 flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-green-500" /><div><p className="text-sm font-medium">Modo Demo</p><p className="text-xs text-muted-foreground">Sin Supabase — datos en localStorage</p></div></CardContent></Card>
-        <Card><CardContent className="p-6 flex items-center gap-3"><AlertTriangle className="w-5 h-5 text-yellow-500" /><div><p className="text-sm font-medium">Datos del Excel</p><p className="text-xs text-muted-foreground">SEOUL FASHION, C.A. — Período 2026</p></div></CardContent></Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card><CardContent className="p-6 flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-green-500" /><div><p className="text-sm font-medium">Base de Datos</p><p className="text-xs text-muted-foreground">Sistema operativo</p></div></CardContent></Card>
+        <Card><CardContent className="p-6 flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-green-500" /><div><p className="text-sm font-medium">Período</p><p className="text-xs text-muted-foreground">Enero - Diciembre 2026</p></div></CardContent></Card>
       </div>
     </div>
   )

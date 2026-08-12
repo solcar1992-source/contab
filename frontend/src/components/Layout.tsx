@@ -34,10 +34,14 @@ export default function Layout() {
   const [companies, setCompanies] = useState<Company[]>([])
   const [selectedId, setSelectedId] = useState('')
   const [showCompanyMenu, setShowCompanyMenu] = useState(false)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    setCompanies(demoStore.getCompanies())
-    setSelectedId(demoStore.getSelectedCompanyId())
+    demoStore.init().then(() => {
+      setCompanies(demoStore.getCompanies())
+      setSelectedId(demoStore.getSelectedCompanyId())
+      setReady(true)
+    })
   }, [])
 
   const switchCompany = (id: string) => {
@@ -122,6 +126,8 @@ export default function Layout() {
       </div>
     </aside>
   )
+
+  if (!ready) return <div className="flex items-center justify-center h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
