@@ -33,9 +33,9 @@ export default function Companies() {
   const startEdit = (c: Company) => { setForm({ name: c.name, rif: c.rif, address: c.address, phone: c.phone, email: c.email }); setEditingId(c.id); setShowForm(true) }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold tracking-tight">Empresas</h1><p className="text-muted-foreground">Gestiona las empresas contables</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Empresas</h1><p className="text-xs sm:text-sm text-muted-foreground">Gestiona las empresas contables</p></div>
         <Button onClick={() => { setShowForm(!showForm); setEditingId(null); setForm({ name: '', rif: '', address: '', phone: '', email: '' }) }}>
           {showForm ? <X className="w-4 h-4 mr-2" /> : <Plus className="w-4 h-4 mr-2" />}{showForm ? 'Cancelar' : 'Nueva Empresa'}
         </Button>

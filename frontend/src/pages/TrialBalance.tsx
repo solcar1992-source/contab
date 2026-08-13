@@ -37,11 +37,11 @@ export default function TrialBalance() {
   const isBalanced = Math.abs(totalDebit - totalCredit) < 0.01
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Balance de Comprobación</h1>
-          <p className="text-muted-foreground">Consolidación de todas las cuentas y sus saldos</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Balance de Comprobación</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">Consolidación de todas las cuentas y sus saldos</p>
         </div>
         <div className="flex gap-2">
           <Select value={String(selectedMonth)} onChange={e => setSelectedMonth(Number(e.target.value))} options={[

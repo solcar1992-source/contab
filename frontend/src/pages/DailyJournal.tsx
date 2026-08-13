@@ -26,9 +26,9 @@ export default function DailyJournal() {
   const displayed = showOnlyWithMovement ? entries.filter(e => e.lines.some((l: any) => l.debit > 0 || l.credit > 0)) : entries
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold tracking-tight">Libro Diario Resumido</h1><p className="text-muted-foreground">Registro cronológico de asientos</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Libro Diario Resumido</h1><p className="text-xs sm:text-sm text-muted-foreground">Registro cronológico de asientos</p></div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => setShowOnlyWithMovement(!showOnlyWithMovement)}><Filter className="w-4 h-4 mr-2" />{showOnlyWithMovement ? 'Ver Todos' : 'Con Movimiento'}</Button>
           <Select value={String(selectedMonth)} onChange={e => setSelectedMonth(Number(e.target.value))} options={[

@@ -36,9 +36,9 @@ export default function IvaSummary() {
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold tracking-tight">Resumen de IVA</h1><p className="text-muted-foreground">Determinación del IVA del período</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Resumen de IVA</h1><p className="text-xs sm:text-sm text-muted-foreground">Determinación del IVA del período</p></div>
         <Select value={String(selectedMonth)} onChange={e => setSelectedMonth(Number(e.target.value))} options={[
           { value: '0', label: 'Todos los Meses' },
           { value: '1', label: 'Enero' }, { value: '2', label: 'Febrero' }, { value: '3', label: 'Marzo' },

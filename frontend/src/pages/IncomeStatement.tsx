@@ -45,11 +45,11 @@ export default function IncomeStatement() {
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Estado de Resultados</h1>
-          <p className="text-muted-foreground">Ganancias y Pérdidas</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Estado de Resultados</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">Ganancias y Pérdidas</p>
         </div>
         <Button variant="outline"><Download className="w-4 h-4 mr-2" />Exportar</Button>
       </div>

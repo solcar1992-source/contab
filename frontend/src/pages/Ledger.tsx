@@ -45,9 +45,9 @@ export default function Ledger() {
   const totalCredit = ledgerData.reduce((s, l) => s + l.credit, 0)
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold tracking-tight">Mayor Analítico</h1><p className="text-muted-foreground">Historial de movimientos por cuenta — Generación automática</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Mayor Analítico</h1><p className="text-xs sm:text-sm text-muted-foreground">Historial de movimientos por cuenta — Generación automática</p></div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => window.print()}><Printer className="w-4 h-4 mr-2" />Imprimir</Button>
           <Button variant="outline"><Download className="w-4 h-4 mr-2" />Exportar</Button>

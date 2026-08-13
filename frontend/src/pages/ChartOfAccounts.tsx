@@ -124,11 +124,11 @@ export default function ChartOfAccounts() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Plan de Cuentas</h1>
-          <p className="text-muted-foreground">{accounts.length} cuentas contables</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Plan de Cuentas</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">{accounts.length} cuentas contables</p>
         </div>
         <div className="flex gap-2">
           <div className="relative">

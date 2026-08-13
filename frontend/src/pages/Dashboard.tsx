@@ -7,7 +7,7 @@ import { Button } from '../components/ui/Button'
 import { Building2, ClipboardList, Calculator, TrendingUp, BarChart3, ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user: _user } = useAuth()
   const navigate = useNavigate()
   const [ready, setReady] = useState(false)
 
@@ -29,28 +29,28 @@ export default function Dashboard() {
   if (!ready) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-muted-foreground">{company?.name || 'Sin empresa seleccionada'} — {user?.email}</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground truncate max-w-[250px] sm:max-w-none">{company?.name || 'Sin empresa seleccionada'}</p>
         </div>
-        <Button onClick={() => navigate('/empresas')}><Building2 className="w-4 h-4 mr-2" />Empresas</Button>
+        <Button onClick={() => navigate('/empresas')} className="self-start"><Building2 className="w-4 h-4 mr-2" />Empresas</Button>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card><CardContent className="p-6"><p className="text-sm text-muted-foreground">Cuentas</p><p className="text-3xl font-bold">{accounts.length}</p></CardContent></Card>
-        <Card><CardContent className="p-6"><p className="text-sm text-muted-foreground">Asientos</p><p className="text-3xl font-bold">{entries.length}</p></CardContent></Card>
-        <Card><CardContent className="p-6"><p className="text-sm text-muted-foreground">Ventas</p><p className="text-3xl font-bold">{sales.length}</p></CardContent></Card>
-        <Card><CardContent className="p-6"><p className="text-sm text-muted-foreground">Compras</p><p className="text-3xl font-bold">{purchases.length}</p></CardContent></Card>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <Card><CardContent className="p-3 sm:p-6"><p className="text-xs sm:text-sm text-muted-foreground">Cuentas</p><p className="text-2xl sm:text-3xl font-bold">{accounts.length}</p></CardContent></Card>
+        <Card><CardContent className="p-3 sm:p-6"><p className="text-xs sm:text-sm text-muted-foreground">Asientos</p><p className="text-2xl sm:text-3xl font-bold">{entries.length}</p></CardContent></Card>
+        <Card><CardContent className="p-3 sm:p-6"><p className="text-xs sm:text-sm text-muted-foreground">Ventas</p><p className="text-2xl sm:text-3xl font-bold">{sales.length}</p></CardContent></Card>
+        <Card><CardContent className="p-3 sm:p-6"><p className="text-xs sm:text-sm text-muted-foreground">Compras</p><p className="text-2xl sm:text-3xl font-bold">{purchases.length}</p></CardContent></Card>
       </div>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {quickActions.map(a => (
           <Card key={a.path} className="cursor-pointer hover:shadow-md transition-all hover:-translate-y-0.5" onClick={() => navigate(a.path)}>
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-start justify-between">
                 <div className={`w-10 h-10 rounded-lg ${a.color} flex items-center justify-center`}><a.icon className="w-5 h-5 text-white" /></div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground" />

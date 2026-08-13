@@ -82,8 +82,10 @@ export default function Validations() {
   const warnings = validations.filter(v => v.status === 'warning').length
 
   return (
-    <div className="space-y-6">
-      <div><h1 className="text-2xl font-bold tracking-tight">Validaciones del Sistema</h1><p className="text-muted-foreground">Verificación automática de integridad contable</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Validaciones del Sistema</h1><p className="text-xs sm:text-sm text-muted-foreground">Verificación automática de integridad contable</p></div>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="border-green-200 bg-green-50"><CardContent className="p-6 flex items-center gap-4"><CheckCircle2 className="w-10 h-10 text-green-600" /><div><p className="text-3xl font-bold text-green-700">{passed}</p><p className="text-sm text-green-600">Pasaron</p></div></CardContent></Card>

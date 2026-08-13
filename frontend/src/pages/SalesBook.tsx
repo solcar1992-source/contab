@@ -38,9 +38,9 @@ export default function SalesBook() {
   }), { total_with_iva: 0, exempt: 0, base_16: 0, iva_16: 0, iva_withheld: 0 })
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold tracking-tight">Libro de Ventas</h1><p className="text-muted-foreground">Registro fiscal de ventas con IVA</p></div>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h1 className="text-xl sm:text-2xl font-bold tracking-tight">Libro de Ventas</h1><p className="text-xs sm:text-sm text-muted-foreground">Registro fiscal de ventas con IVA</p></div>
         <div className="flex gap-2">
           <Select value={String(selectedMonth)} onChange={e => setSelectedMonth(Number(e.target.value))} options={[
             { value: '0', label: 'Todos' },
