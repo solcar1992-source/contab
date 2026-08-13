@@ -64,8 +64,8 @@ export default function Layout() {
     return acc
   }, {} as Record<string, typeof navItems>)
 
-  const Sidebar = ({ className = '' }: { className?: string }) => (
-    <aside className={`bg-sidebar text-sidebar-foreground flex flex-col ${className} ${collapsed ? 'w-16' : 'w-64'} transition-all duration-300`}>
+  const Sidebar = ({ mobile = false }: { mobile?: boolean }) => (
+    <aside className={`bg-sidebar text-sidebar-foreground flex flex-col h-full ${mobile ? 'w-64' : collapsed ? 'w-16' : 'w-64'} transition-all duration-300`}>
       <div className="p-4 flex items-center justify-between border-b border-white/10">
         {!collapsed && (
           <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export default function Layout() {
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
           <div className="absolute inset-y-0 left-0 z-50">
-            <Sidebar />
+            <Sidebar mobile />
           </div>
         </div>
       )}
